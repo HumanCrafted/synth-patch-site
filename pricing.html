@@ -160,6 +160,7 @@
 
       <!-- Center Navigation - absolutely centered on the page -->
       <nav class="absolute left-1/2 transform -translate-x-1/2 hidden md:flex items-center gap-6">
+        <a href="/rigs" class="text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="header-rigs">Rigs<sup data-new-until="2026-12-20" class="ml-0.5 font-mono text-[9px] font-normal tracking-wide text-muted-foreground">NEW</sup></a>
         <a href="/pricing" class="text-sm font-medium transition-colors hover:text-foreground text-foreground" data-umami-event="header-pricing">Pricing</a>
         <a href="/contact" class="text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="header-contact">Contact</a>
       </nav>
@@ -209,6 +210,7 @@
     <!-- Mobile Navigation -->
     <nav id="mobile-nav" class="hidden md:hidden border-t border-border bg-background">
       <div class="flex flex-col px-6 py-2">
+        <a href="/rigs" class="py-3 text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="mobile-header-rigs">Rigs<sup data-new-until="2026-12-20" class="ml-0.5 font-mono text-[9px] font-normal tracking-wide text-muted-foreground">NEW</sup></a>
         <a href="/pricing" class="py-3 text-sm font-medium transition-colors hover:text-foreground text-foreground" data-umami-event="mobile-header-pricing">Pricing</a>
         <a href="/contact" class="py-3 text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="mobile-header-contact">Contact</a>
       </div>
@@ -266,6 +268,12 @@
               <svg class="w-5 h-5 text-patch-green mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
+              <span class="text-sm"><a href="/rigs" class="underline hover:text-foreground transition-colors" data-umami-event="pricing-free-rigs-link">Rigs</a> with up to 4 library synths each</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-patch-green mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
               <span class="text-sm">Patch sharing and community features</span>
             </li>
             <li class="flex items-start">
@@ -318,6 +326,12 @@
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
               <span class="text-sm font-semibold">Unlimited saved patches</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-patch-green mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="text-sm font-semibold"><a href="/rigs" class="underline hover:text-foreground transition-colors" data-umami-event="pricing-pro-rigs-link">Rigs</a> with any number of library synths</span>
             </li>
             <li class="flex items-start">
               <svg class="w-5 h-5 text-patch-green mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -437,6 +451,14 @@
           <h3 class="font-semibold text-lg mb-2">What happens when I hit 20 patches on the Free plan?</h3>
           <p class="text-muted-foreground text-sm">
             You won't be able to save additional patches, but you can always share patches publicly to earn bonus patches, delete some patches to make room, or upgrade to Pro for unlimited patches.
+          </p>
+        </div>
+
+        <!-- FAQ: Rigs -->
+        <div class="card rounded-xl p-6">
+          <h3 class="font-semibold text-lg mb-2">Do rigs count toward my patch limit?</h3>
+          <p class="text-muted-foreground text-sm">
+            Yes. Each saved rig uses one patch slot, the same as a patch. On the Free plan a rig can hold up to 4 synths from the library, and modules don't count toward that. Pro has unlimited patches and no synth limit in a rig.
           </p>
         </div>
 

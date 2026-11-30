@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write Synth Patches and Rigs with AI | Synth Patch</title>
+  <meta name="description" content="A free skill for Claude Code and other AI assistants that writes patches and patch sheets for the synths in the Synth Patch library, from a description of a sound.">
+  <link rel="canonical" href="https://synthpatch.io/ai">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://synthpatch.io/ai">
+  <meta property="og:title" content="Write Synth Patches and Rigs with AI">
+  <meta property="og:description" content="A free skill for Claude Code and other AI assistants that writes patches and patch sheets for the synths in the Synth Patch library, from a description of a sound.">
+  <meta property="og:image" content="https://synthpatch.io/assets/rigs/matriarch-drone-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://synthpatch.io/ai">
+  <meta property="twitter:title" content="Write Synth Patches and Rigs with AI">
+  <meta property="twitter:description" content="A free skill for Claude Code and other AI assistants that writes patches and patch sheets for the synths in the Synth Patch library, from a description of a sound.">
+  <meta property="twitter:image" content="https://synthpatch.io/assets/rigs/matriarch-drone-og.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="16x16" href="brand-assets/Favicon/SynthPatch-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand-assets/Favicon/SynthPatch-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand-assets/Favicon/SynthPatch-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="brand-assets/Favicon/SynthPatch-192x192.png">
+
+  <!-- PARTIAL:head -->
+  <!-- Before first paint: apply the saved theme so dark mode doesn't flash, and
+       honor a cookie-banner answer given on the app (shared through a cookie)
+       before Umami loads. assets/site.js does the rest. -->
+  <script>
+    (function () {
+      try {
+        var read = function (name) {
+          var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+          return match ? decodeURIComponent(match[1]) : null;
+        };
+        var theme = localStorage.getItem('synth-patch-theme') || 'system';
+        var dark = theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.add(dark ? 'dark' : 'light');
+
+        var consent = read('synthpatch-consent') || localStorage.getItem('synthpatch-cookie-consent');
+        if (consent === 'declined') localStorage.setItem('umami.disabled', '1');
+        else if (consent === 'accepted') localStorage.removeItem('umami.disabled');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS, configured like the app -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="80ade1d2-80ab-4ebb-8190-2ae0fdfe8b54"></script>
+  <!-- /PARTIAL:head -->
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Write Synth Patches and Rigs with AI",
+    "description": "A free skill for Claude Code and other AI assistants that writes patches and patch sheets for the synths in the Synth Patch library, from a description of a sound.",
+    "url": "https://synthpatch.io/ai",
+    "image": "https://synthpatch.io/assets/rigs/matriarch-drone-og.png",
+    "isPartOf": { "@type": "WebSite", "name": "Synth Patch", "url": "https://synthpatch.io" },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "Synth Patch",
+      "url": "https://synthpatch.io",
+      "image": "https://synthpatch.io/assets/rigs/matriarch-drone-og.png",
+      "applicationCategory": "MusicApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    "mentions": {
+      "@type": "SoftwareSourceCode",
+      "name": "Synth Patch Source",
+      "description": "Open file formats for Synth Patch synths and patches (synthjson and patchjson), the standard modules, the parts library and the synth-patch-rigs skill.",
+      "codeRepository": "https://github.com/HumanCrafted/synth-patch-source",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  }
+  </script>
+</head>
+
+<body class="font-sans min-h-full">
+  <!-- PARTIAL:cookie-banner -->
+  <!-- Cookie Consent Banner: same as the app's. The answer is shared with the app,
+       so a visitor only sees it once across both sites (assets/site.js). -->
+  <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 bg-black text-white py-4 md:py-6 z-50 border-t-2 border-gray-700">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-left">
+          <p class="text-sm md:text-base text-gray-300">
+            We use privacy-focused analytics to understand how people use Synth Patch. No personal data is collected by our analytics tool.
+            <a href="/privacy-policy" class="text-white underline hover:text-gray-300 transition-colors" data-umami-event="cookie-banner-privacy-link">Learn more</a>
+          </p>
+        </div>
+        <div class="flex gap-3 flex-shrink-0">
+          <button
+            id="cookie-accept"
+            class="bg-white text-black hover:bg-gray-100 px-6 py-2 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap"
+            data-umami-event="cookie-banner-accept"
+          >
+            Accept
+          </button>
+          <button
+            id="cookie-decline"
+            class="bg-transparent text-white hover:text-gray-300 border-2 border-white hover:border-gray-300 px-6 py-2 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap"
+            data-umami-event="cookie-banner-decline"
+          >
+            Decline
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /PARTIAL:cookie-banner -->
+
+  <!-- PARTIAL:header -->
+  <!-- Header: same markup and classes as the app's header (synth-patch-ui
+       src/components/layout/SimpleLayout.tsx) as an anonymous visitor sees it -->
+  <header class="border-b-2 border-border bg-background">
+    <div class="relative flex h-16 items-center px-6">
+      <!-- Logo -->
+      <a href="/" class="flex items-center hover:opacity-80 transition-opacity" aria-label="Synth Patch home">
+        <svg
+          width="32"
+          height="44"
+          viewBox="0 0 102 142"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-auto"
+        >
+          <path
+            d="M9.7251 132.074C22.5037 128.436 38.8648 123.22 38.8648 111.485C38.8648 93.7523 9.72552 99.8561 9.72534 80.4442C9.7251 54.2307 91.8187 54.9047 91.8187 27.2561C91.8187 4.06187 58.9147 3.34823 58.9147 27.2561C58.9147 46.3824 58.9147 72.4749 58.9147 80.4442"
+            stroke="currentColor"
+            stroke-width="16"
+            stroke-linecap="round"
+            class="text-foreground"
+          />
+        </svg>
+      </a>
+
+      <!-- Center Navigation - absolutely centered on the page -->
+      <nav class="absolute left-1/2 transform -translate-x-1/2 hidden md:flex items-center gap-6">
+        <a href="/rigs" class="text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="header-rigs">Rigs<sup data-new-until="2026-12-20" class="ml-0.5 font-mono text-[9px] font-normal tracking-wide text-muted-foreground">NEW</sup></a>
+        <a href="/pricing" class="text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="header-pricing">Pricing</a>
+        <a href="/contact" class="text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="header-contact">Contact</a>
+      </nav>
+
+      <!-- Right Side -->
+      <div class="ml-auto flex items-center gap-3">
+        <!-- Mobile menu (the center links don't fit next to the account buttons) -->
+        <button
+          id="mobile-nav-button"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-mono transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-transparent text-foreground hover:bg-muted hover:text-foreground text-xs font-medium h-8 w-8 p-0"
+          aria-label="Menu"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <svg data-icon="menu" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
+          <svg data-icon="close" class="hidden h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-mono transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-transparent text-foreground hover:bg-muted hover:text-foreground text-xs font-medium h-8 w-8 p-0"
+          title="Switch to light mode"
+          aria-label="Toggle theme"
+          data-umami-event="header-theme-toggle"
+        >
+          <svg data-theme-icon="light" class="hidden h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg data-theme-icon="dark" class="hidden h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg data-theme-icon="system" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="M13 8.129A4 4 0 0 1 15.873 11"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/><path d="M9 8a5 5 0 1 0 7 7 7 7 0 1 1-7-7"/></svg>
+        </button>
+
+        <a
+          href="https://app.synthpatch.io/sign-in"
+          class="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors"
+          data-umami-event="header-login"
+        >Log in</a>
+        <a
+          href="https://app.synthpatch.io/sign-up"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-mono transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring hover:text-foreground h-10 px-6 text-sm font-medium bg-foreground text-background hover:bg-foreground/90"
+          data-umami-event="header-sign-up"
+        >Sign Up</a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav" class="hidden md:hidden border-t border-border bg-background">
+      <div class="flex flex-col px-6 py-2">
+        <a href="/rigs" class="py-3 text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="mobile-header-rigs">Rigs<sup data-new-until="2026-12-20" class="ml-0.5 font-mono text-[9px] font-normal tracking-wide text-muted-foreground">NEW</sup></a>
+        <a href="/pricing" class="py-3 text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="mobile-header-pricing">Pricing</a>
+        <a href="/contact" class="py-3 text-sm font-medium transition-colors hover:text-foreground text-muted-foreground" data-umami-event="mobile-header-contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <!-- /PARTIAL:header -->
+
+  <!-- Hero: a patch for a library synth first; modules are the extra, further down -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-3xl md:text-5xl font-bold font-sans mb-4 md:mb-6">Write patches with AI</h1>
+        <p class="text-base md:text-xl text-muted-foreground mb-6 md:mb-8 leading-relaxed">
+          Synth Patch has a skill for AI assistants. Ask for a patch for a synth you own, or a patch sheet for your whole setup, and your assistant writes it: every knob, switch and cable, checked against the synth's real panel. Then paste it into Synth Patch.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10 md:mb-14">
+          <a
+            href="#install"
+            class="w-full sm:w-auto bg-foreground text-background hover:bg-foreground/90 px-8 py-3 rounded-lg font-medium transition-colors text-base md:text-lg"
+            data-umami-event="ai-hero-install"
+          >
+            Get the Skill
+          </a>
+          <a
+            href="https://github.com/HumanCrafted/synth-patch-source"
+            target="_blank"
+            rel="noopener"
+            class="w-full sm:w-auto text-muted-foreground hover:text-foreground border border-muted-foreground/40 hover:border-muted-foreground px-8 py-3 rounded-lg font-medium transition-colors text-base md:text-lg"
+            data-umami-event="ai-hero-github"
+          >
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <figure class="max-w-6xl mx-auto">
+        <blockquote class="max-w-3xl mx-auto mb-6 md:mb-8 card rounded-2xl p-5 md:p-6 font-mono text-sm md:text-base leading-relaxed text-center">
+          &ldquo;An ambient drone patch for my Matriarch.&rdquo;
+        </blockquote>
+        <div class="rounded-lg overflow-hidden border border-muted-foreground/25">
+          <img src="/assets/rigs/matriarch-drone-light.webp" width="2400" height="1176" fetchpriority="high" class="block dark:hidden w-full h-auto" alt="A drone patch on the Moog Matriarch in Synth Patch, written by an AI assistant with the Synth Patch skill">
+          <img src="/assets/rigs/matriarch-drone-dark.webp" width="2400" height="1176" class="hidden dark:block w-full h-auto" alt="A drone patch on the Moog Matriarch in Synth Patch, written by an AI assistant with the Synth Patch skill">
+        </div>
+        <figcaption class="text-sm text-muted-foreground text-center mt-3 max-w-3xl mx-auto">
+          Matriarch Drone, the patch the skill wrote from that request: four oscillators at 16′, 8′, 8′ a fifth up and 4′, slightly detuned, with the VCA in Drone mode so it holds without a key.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- What it writes -->
+  <section class="py-12 md:py-20 bg-muted">
+    <div class="max-w-5xl mx-auto px-4 md:px-6 [&>*]:max-w-3xl">
+      <h2 class="text-2xl md:text-4xl font-bold font-sans mb-4 md:mb-6">What it writes</h2>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
+        Patches for any synth in the <a href="/#synth-library" class="underline hover:text-foreground transition-colors" data-umami-event="ai-synth-library-link">Synth Patch library</a>. Ask about one synth and you get a patch for it. Ask about several and you get a <a href="/rigs" class="underline hover:text-foreground transition-colors" data-umami-event="ai-rigs-link">rig</a>, a patch sheet for the whole setup:
+      </p>
+      <blockquote class="card rounded-xl px-4 py-3 mb-4 font-mono text-sm md:text-base">
+        &ldquo;A patch sheet for my DFAM and Matriarch: the DFAM sequencing the Matriarch, with the drums going through its delay.&rdquo;
+      </blockquote>
+      <figure class="mb-8 !max-w-none">
+        <div class="rounded-lg overflow-hidden border border-muted-foreground/25 bg-background">
+          <img src="/assets/rigs/dfam-matriarch-light.webp" width="2400" height="996" loading="lazy" class="block dark:hidden w-full h-auto" alt="The DFAM Drives Matriarch rig the Synth Patch skill wrote: a Moog DFAM cabled into a Moog Matriarch">
+          <img src="/assets/rigs/dfam-matriarch-dark.webp" width="2400" height="996" loading="lazy" class="hidden dark:block w-full h-auto" alt="The DFAM Drives Matriarch rig the Synth Patch skill wrote: a Moog DFAM cabled into a Moog Matriarch">
+        </div>
+        <figcaption class="text-sm text-muted-foreground text-center mt-3">
+          The rig it wrote: the DFAM's Pitch output plays the Matriarch's first two oscillators, its Trigger Out fires both envelopes, and its VCA output feeds the Matriarch's delay.
+        </figcaption>
+      </figure>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
+        It reads every control and jack name from the synth's panel in Synth Patch and checks the patch the way the app reads it, so every knob, switch and cable lands where it should.
+      </p>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
+        It also writes for the modules in Rigs, which make sound in your browser:
+      </p>
+      <blockquote class="card rounded-xl px-4 py-3 mb-3 font-mono text-sm md:text-base">
+        &ldquo;A squelchy acid bassline around 128 BPM that plays by itself, with a bit of delay.&rdquo;
+      </blockquote>
+      <blockquote class="card rounded-xl px-4 py-3 mb-4 font-mono text-sm md:text-base">
+        &ldquo;A lead I can play from my computer keyboard, with portamento and a little vibrato.&rdquo;
+      </blockquote>
+      <figure class="mb-8 !max-w-none">
+        <div class="rounded-lg overflow-hidden border border-muted-foreground/25 bg-background">
+          <img src="/assets/rigs/glide-lead-light.webp" width="2400" height="1176" loading="lazy" class="block dark:hidden w-full h-auto" alt="The Glide Lead rig the Synth Patch skill wrote: Keyboard, Glide, LFO, Oscillator, Envelope, Filter, VCA, Delay and Speaker modules cabled together">
+          <img src="/assets/rigs/glide-lead-dark.webp" width="2400" height="1176" loading="lazy" class="hidden dark:block w-full h-auto" alt="The Glide Lead rig the Synth Patch skill wrote: Keyboard, Glide, LFO, Oscillator, Envelope, Filter, VCA, Delay and Speaker modules cabled together">
+        </div>
+        <figcaption class="text-sm text-muted-foreground text-center mt-3">
+          The rig it wrote: the Keyboard module plays the oscillator and filter through a Glide for the portamento, a 5.5 Hz LFO on the oscillator's FM input adds the vibrato, and one envelope opens the filter and VCA.
+        </figcaption>
+      </figure>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed">
+        When the standard modules can't do the job, it writes a new one: a variant of a module (an LFO that goes slower than 0.05 Hz) or a new module built from the parts library, like a dual VCA.
+      </p>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section id="install" class="py-12 md:py-20 scroll-mt-4">
+    <div class="max-w-5xl mx-auto px-4 md:px-6 [&>*]:max-w-3xl">
+      <h2 class="text-2xl md:text-4xl font-bold font-sans mb-4 md:mb-6">Install it</h2>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
+        In Claude Code, add the repo as a plugin marketplace and install the plugin:
+      </p>
+      <pre class="card rounded-xl p-4 md:p-5 mb-6 overflow-x-auto font-mono text-sm"><code>/plugin marketplace add HumanCrafted/synth-patch-source
+/plugin install synth-patch@synth-patch-source</code></pre>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed">
+        Any other assistant that reads Agent Skills can use the skill folder as it is. Copy <code class="font-mono text-sm">plugins/synth-patch/skills/synth-patch-rigs</code> from the <a href="https://github.com/HumanCrafted/synth-patch-source" target="_blank" rel="noopener" class="underline hover:text-foreground transition-colors" data-umami-event="ai-install-github">repo</a> into its skills folder.
+      </p>
+    </div>
+  </section>
+
+  <!-- Load it -->
+  <section class="py-12 md:py-20 bg-muted">
+    <div class="max-w-5xl mx-auto px-4 md:px-6 [&>*]:max-w-3xl">
+      <h2 class="text-2xl md:text-4xl font-bold font-sans mb-4 md:mb-6">Load it in Synth Patch</h2>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
+        A patch for one synth: open that synth in <a href="https://app.synthpatch.io/explore?tab=synths" class="underline hover:text-foreground transition-colors" data-umami-event="ai-load-open-synths">Synth Patch</a>, then Patch Data &rarr; Paste, and paste the JSON.
+      </p>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
+        A rig: open <a href="https://app.synthpatch.io/rig/new" class="underline hover:text-foreground transition-colors" data-umami-event="ai-load-open-rigs">Rigs</a>, then Patch Data &rarr; Paste. Press Start audio to hear any modules.
+      </p>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed">
+        A rig with a new module needs that module first. Add it with Add&hellip; &rarr; Paste synth JSON&hellip;, then paste the rig.
+      </p>
+    </div>
+  </section>
+
+  <!-- Open formats -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-5xl mx-auto px-4 md:px-6 [&>*]:max-w-3xl">
+      <h2 class="text-2xl md:text-4xl font-bold font-sans mb-4 md:mb-6">Open formats</h2>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
+        Patches and synths are plain JSON (patchjson/2 and synthjson/2). The formats, the 18 modules and the parts library are documented on <a href="https://github.com/HumanCrafted/synth-patch-source" target="_blank" rel="noopener" class="underline hover:text-foreground transition-colors" data-umami-event="ai-formats-github">GitHub</a> under CC BY 4.0, so you can build on them, commercially too. The skill's scripts are MIT licensed.
+      </p>
+      <p class="text-base md:text-lg text-muted-foreground leading-relaxed">
+        Make synths or gear? If you'd like yours in the library, <a href="/contact?topic=makers" class="underline hover:text-foreground transition-colors" data-umami-event="ai-manufacturer-contact">get in touch</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer with CTA -->
+  <footer class="bg-black text-white py-12 md:py-20 dark:bg-background dark:border-t-2 dark:border-border">
+    <div class="max-w-4xl mx-auto px-4 md:px-6 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold font-sans mb-4 md:mb-6">Ready to Get Started?</h2>
+      <p class="text-base md:text-xl text-gray-300 mb-6 md:mb-8">
+        Start using Synth Patch today. New synths are being added regularly.
+      </p>
+
+      <a
+        href="https://app.synthpatch.io"
+        class="inline-block bg-white text-black hover:bg-gray-100 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors"
+        data-umami-event="footer-get-started"
+      >
+        Try It Out
+      </a>
+
+      <!-- Newsletter Signup -->
+      <div class="mt-12 md:mt-16">
+        <p class="text-base md:text-xl text-gray-300 mb-6 md:mb-8">
+          Prefer to just stay in the loop?
+        </p>
+
+        <div class="newsletter-form-container max-w-md mx-auto">
+          <form
+            class="newsletter-form"
+            action="https://app.loops.so/api/newsletter-form/cmfh3sbz81y8d1d0iykyege24"
+            method="POST"
+            data-umami-event="newsletter-signup-submit"
+          >
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-center w-full">
+              <input
+                class="newsletter-form-input w-full sm:w-auto flex-1 max-w-xs px-4 py-3 rounded-lg bg-white text-black border-2 border-gray-300 focus:outline-none focus:border-white transition-colors font-sans text-sm md:text-base"
+                placeholder="you@example.com"
+                required
+                type="email"
+                name="newsletter-form-input"
+              >
+              <button
+                type="submit"
+                class="newsletter-form-button w-full sm:w-auto bg-white text-black hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold text-sm md:text-base transition-colors font-sans whitespace-nowrap"
+              >
+                Join Mailing List
+              </button>
+              <button
+                type="button"
+                class="newsletter-loading-button hidden w-full sm:w-auto bg-gray-400 text-black px-6 py-3 rounded-lg font-semibold text-sm md:text-base font-sans whitespace-nowrap cursor-not-allowed"
+                disabled
+              >
+                Please wait...
+              </button>
+            </div>
+          </form>
+
+          <div class="newsletter-success hidden mt-4">
+            <p class="newsletter-success-message text-green-400 font-sans text-sm md:text-base">
+              Thanks! We'll be in touch!
+            </p>
+          </div>
+
+          <div class="newsletter-error hidden mt-4">
+            <p class="newsletter-error-message text-red-400 font-sans text-sm md:text-base">
+              Oops! Something went wrong, please try again
+            </p>
+          </div>
+
+          <button
+            class="newsletter-back-button hidden mt-4 text-gray-400 hover:text-white font-sans text-sm transition-colors bg-transparent border-none cursor-pointer"
+            type="button"
+          >
+            &larr; Back
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-12 md:pt-16 text-center text-xs md:text-sm text-gray-400 border-t border-gray-700 dark:border-border mt-12 md:mt-16">
+        <div class="mb-4">
+          <a href="/terms-of-service" class="hover:text-white transition-colors" data-umami-event="footer-terms-of-service">Terms of Service</a>
+          <span class="mx-2">|</span>
+          <a href="/privacy-policy" class="hover:text-white transition-colors" data-umami-event="footer-privacy-policy">Privacy Policy</a>
+        </div>
+        <p>&copy; 2026 Synth Patch. Made with ❤️ by <a href="https://www.humancrafted.co?utm_source=synthpatch" class="hover:text-white transition-colors" data-umami-event="footer-human-crafted">human / crafted</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Newsletter Form Script -->
+  <script>
+    function submitHandler(event) {
+      event.preventDefault();
+      var container = event.target.parentNode;
+      var form = container.querySelector(".newsletter-form");
+      var formInput = container.querySelector(".newsletter-form-input");
+      var success = container.querySelector(".newsletter-success");
+      var errorContainer = container.querySelector(".newsletter-error");
+      var errorMessage = container.querySelector(".newsletter-error-message");
+      var backButton = container.querySelector(".newsletter-back-button");
+      var submitButton = container.querySelector(".newsletter-form-button");
+      var loadingButton = container.querySelector(".newsletter-loading-button");
+
+      const rateLimit = () => {
+        errorContainer.style.display = "flex";
+        errorContainer.classList.remove("hidden");
+        errorMessage.innerText = "Too many signups, please try again in a little while";
+        submitButton.style.display = "none";
+        submitButton.classList.add("hidden");
+        formInput.style.display = "none";
+        formInput.classList.add("hidden");
+        backButton.style.display = "block";
+        backButton.classList.remove("hidden");
+      }
+
+      // Compare current time with time of previous sign up
+      var time = new Date();
+      var timestamp = time.valueOf();
+      var previousTimestamp = localStorage.getItem("loops-form-timestamp");
+
+      // If last sign up was less than a minute ago, display error
+      if (previousTimestamp && Number(previousTimestamp) + 60000 > timestamp) {
+        rateLimit();
+        return;
+      }
+      localStorage.setItem("loops-form-timestamp", timestamp);
+
+      submitButton.style.display = "none";
+      submitButton.classList.add("hidden");
+      loadingButton.style.display = "flex";
+      loadingButton.classList.remove("hidden");
+
+      var formBody = "userGroup=Mailing%20List&mailingLists=&email="
+        + encodeURIComponent(formInput.value);
+
+      fetch(event.target.action, {
+        method: "POST",
+        body: formBody,
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+      })
+        .then((res) => [res.ok, res.json(), res])
+        .then(([ok, dataPromise, res]) => {
+          if (ok) {
+            // If response successful, display success
+            success.style.display = "flex";
+            success.classList.remove("hidden");
+            form.reset();
+          } else {
+            // If response unsuccessful, display error message or response status
+            dataPromise.then(data => {
+              errorContainer.style.display = "flex";
+              errorContainer.classList.remove("hidden");
+              errorMessage.innerText = data.message ? data.message : res.statusText;
+            });
+          }
+        })
+        .catch(error => {
+          // Check for cloudflare error
+          if (error.message === "Failed to fetch") {
+            rateLimit();
+            return;
+          }
+          // If error caught, display error message if available
+          errorContainer.style.display = "flex";
+          errorContainer.classList.remove("hidden");
+          if (error.message) errorMessage.innerText = error.message;
+          localStorage.setItem("loops-form-timestamp", '');
+        })
+        .finally(() => {
+          formInput.style.display = "none";
+          formInput.classList.add("hidden");
+          loadingButton.style.display = "none";
+          loadingButton.classList.add("hidden");
+          backButton.style.display = "block";
+          backButton.classList.remove("hidden");
+        });
+    }
+
+    function resetFormHandler(event) {
+      var container = event.target.parentNode;
+      var formInput = container.querySelector(".newsletter-form-input");
+      var success = container.querySelector(".newsletter-success");
+      var errorContainer = container.querySelector(".newsletter-error");
+      var errorMessage = container.querySelector(".newsletter-error-message");
+      var backButton = container.querySelector(".newsletter-back-button");
+      var submitButton = container.querySelector(".newsletter-form-button");
+
+      success.style.display = "none";
+      success.classList.add("hidden");
+      errorContainer.style.display = "none";
+      errorContainer.classList.add("hidden");
+      errorMessage.innerText = "Oops! Something went wrong, please try again";
+      backButton.style.display = "none";
+      backButton.classList.add("hidden");
+      formInput.style.display = "flex";
+      formInput.classList.remove("hidden");
+      submitButton.style.display = "flex";
+      submitButton.classList.remove("hidden");
+    }
+
+    var formContainers = document.getElementsByClassName("newsletter-form-container");
+
+    for (var i = 0; i < formContainers.length; i++) {
+      var formContainer = formContainers[i]
+      var handlersAdded = formContainer.classList.contains('newsletter-handlers-added')
+      if (handlersAdded) continue;
+      formContainer
+        .querySelector(".newsletter-form")
+        .addEventListener("submit", submitHandler);
+      formContainer
+        .querySelector(".newsletter-back-button")
+        .addEventListener("click", resetFormHandler);
+      formContainer.classList.add("newsletter-handlers-added");
+    }
+  </script>
+</body>
+</html>
