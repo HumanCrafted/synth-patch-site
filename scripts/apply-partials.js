@@ -19,6 +19,8 @@ const PAGES = [
   { file: 'pricing.html', nav: 'pricing' },
   { file: 'contact.html', nav: 'contact' },
   { file: 'features.html', nav: null },
+  { file: 'rigs.html', nav: 'rigs' },
+  { file: 'ai.html', nav: null },
   { file: 'templates/legal-template.html', nav: null },
 ];
 const ACTIVE = 'text-foreground';
