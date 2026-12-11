@@ -209,19 +209,11 @@
 
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 md:mb-16">
         <a
-          href="https://app.synthpatch.io"
+          href="https://app.synthpatch.io/explore"
           class="w-full sm:w-auto bg-foreground text-background hover:bg-foreground/90 px-8 py-3 rounded-lg font-medium transition-colors text-base md:text-lg"
           data-umami-event="hero-get-started"
         >
-          Try It Out
-        </a>
-        <a
-          href="#synth-library"
-          data-show-synth-library
-          class="w-full sm:w-auto text-muted-foreground hover:text-foreground border border-muted-foreground/40 hover:border-muted-foreground px-8 py-3 rounded-lg font-medium transition-colors text-base md:text-lg"
-          data-umami-event="hero-view-synth-library"
-        >
-          View Synth Library
+          Explore Synths
         </a>
       </div>
 
@@ -1590,11 +1582,11 @@
       </p>
 
       <a
-        href="https://app.synthpatch.io"
+        href="https://app.synthpatch.io/explore"
         class="inline-block bg-white text-black hover:bg-gray-100 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors"
         data-umami-event="footer-get-started"
       >
-        Try It Out
+        Explore Synths
       </a>
 
       <!-- Newsletter Signup -->
@@ -1826,22 +1818,10 @@
         }
       });
 
-      // "View Synth Library" (hero) opens the whole collection and scrolls to it
-      function showLibrary(smooth) {
-        setExpanded(true);
-        library.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-      }
-
-      document.querySelectorAll('[data-show-synth-library]').forEach(function(link) {
-        link.addEventListener('click', function(event) {
-          event.preventDefault();
-          showLibrary(true);
-          history.replaceState(null, '', '#synth-library');
-        });
-      });
-
+      // A link to /#synth-library opens the whole collection and scrolls to it
       if (window.location.hash === '#synth-library') {
-        showLibrary(false);
+        setExpanded(true);
+        library.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
     })();
   </script>
