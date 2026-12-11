@@ -488,9 +488,6 @@
           </div>
       </div>
 
-      <!-- A saved DFAM patch (the app's patch embed in static mode) beside its patch
-           data, laid out like the app's Patch Data panel. The JSON is a copy of what
-           the app shows for this patch; it doesn't change. -->
       <div class="grid gap-6 lg:grid-cols-[7fr_3fr]">
         <div class="rounded-lg p-3 sm:p-6 border border-muted-foreground/25">
           <iframe
@@ -504,7 +501,7 @@
           <div class="lg:absolute lg:inset-0 flex flex-col gap-4 rounded-md border border-solid border-muted-foreground/25 bg-background shadow-sm px-3 sm:px-6 py-3 sm:py-6">
             <span class="text-base sm:text-lg font-semibold text-primary">Patch Data</span>
             <pre class="flex-1 min-h-0 max-h-80 lg:max-h-none overflow-auto w-full font-mono text-xs sm:text-sm text-foreground bg-muted/30 p-3 sm:p-4 whitespace-pre-wrap break-words">{
-  "format": "patchjson/1",
+  "format": "patchjson/2",
   "patch": {
     "name": "Solid 4/4 Kick &amp; Offbeat Hats (Remix)",
     "created_with": "Synth Patch",
@@ -588,9 +585,24 @@
         </div>
       </div>
 
-      <p class="mt-6 text-sm md:text-base text-muted-foreground text-center">
-        Patch data is plain JSON in an open format. Read it at <a href="https://source.synthpatch.io" target="_blank" rel="noopener" class="underline hover:text-foreground transition-colors" data-umami-event="home-source-formats">source.synthpatch.io</a>.
-      </p>
+      <!-- The format, set apart so it stands out (same card as on /rigs) -->
+      <div class="mt-6 md:mt-8 card rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+        <div class="flex-1">
+          <p class="text-lg md:text-xl font-semibold mb-2">An open format: <span class="font-mono">patchjson/2</span></p>
+          <p class="text-sm md:text-base text-muted-foreground leading-relaxed">
+            Rigs and patches are written in patchjson. The format is published at source.synthpatch.io, along with the synth format, the 18 modules and the parts library, under CC BY 4.0.
+          </p>
+        </div>
+        <a
+          href="https://source.synthpatch.io"
+          target="_blank"
+          rel="noopener"
+          class="w-full sm:w-auto shrink-0 text-center bg-foreground text-background hover:bg-foreground/90 px-6 py-3 rounded-lg font-medium transition-colors whitespace-nowrap"
+          data-umami-event="home-source-formats"
+        >
+          Read the Formats
+        </a>
+      </div>
     </div>
   </section>
 
