@@ -2,7 +2,7 @@
 
 **Effective Date:** October 13, 2025
 
-**Last Updated:** October 13, 2025
+**Last Updated:** December 15, 2026
 
 ---
 
@@ -35,14 +35,15 @@ When you use Synth Patch, we store:
 
 ### Usage Information
 
-We automatically collect through Vercel Analytics:
+We automatically collect through Umami, an analytics tool we host ourselves, unless you choose Decline in the cookie banner:
 - Pages visited and features used
-- Browser type and device information
-- General location (country/region only, no precise location)
+- Browser type and device information, including screen size and language
+- General location (country, region and city, estimated from your IP address)
 - Session duration and interaction patterns
 - Referral sources
+- If you are signed in, your account role and plan (not your name, email or account ID)
 
-Note: We do not directly collect or store IP addresses. Vercel may process IP addresses temporarily for analytics aggregation but does not provide them to us.
+Note: Umami does not use cookies or follow you across other websites. It uses your IP address to estimate your location and to group page views into visits, but does not store it.
 
 ### Marketing Information
 
@@ -101,7 +102,7 @@ We use trusted third-party services to operate Synth Patch:
 - **Privacy Policy:** [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy)
 
 ### Neon (Database)
-- **Purpose:** PostgreSQL database for patch and user data
+- **Purpose:** PostgreSQL database for patch, user and analytics data
 - **Data Shared:** All structured application data
 - **Privacy Policy:** [neon.tech/privacy-policy](https://neon.tech/privacy-policy)
 
@@ -119,6 +120,7 @@ We use trusted third-party services to operate Synth Patch:
 - **Database:** Neon PostgreSQL (United States)
 - **File Storage:** Vercel Blob Storage (United States)
 - **Email Platform:** Loops (United States)
+- **Analytics:** Umami, hosted by us on Vercel and Neon (United States)
 
 ### How We Protect Data
 - All data transmission uses HTTPS/TLS encryption
