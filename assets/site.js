@@ -100,7 +100,8 @@
     function save(value) {
       writeCookie(CONSENT_COOKIE, value);
       writeStorage(LEGACY_CONSENT_KEY, value);
-      writeStorage('umami.disabled', value === 'declined' ? '1' : null);
+      if (value === 'accepted') window.loadUmami();
+      else writeStorage('umami.disabled', '1');
       banner.classList.add('hidden');
     }
 

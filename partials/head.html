@@ -1,7 +1,18 @@
 <!-- Before first paint: apply the saved theme so dark mode doesn't flash, and
-       honor a cookie-banner answer given on the app (shared through a cookie)
-       before Umami loads. assets/site.js does the rest. -->
+       load Umami only if the visitor chose Accept in the cookie banner, here or
+       on the app (shared through a cookie). assets/site.js does the rest. -->
   <script>
+    // Analytics is opt-in: nothing is requested from Umami until this runs
+    window.loadUmami = function () {
+      if (document.getElementById('umami-script')) return;
+      try { localStorage.removeItem('umami.disabled'); } catch (e) {}
+      var s = document.createElement('script');
+      s.id = 'umami-script';
+      s.src = 'https://stats.humancrafted.co/hc.js';
+      s.setAttribute('data-website-id', '672bf9f9-919b-46b4-8ada-da5d8372fef1');
+      s.setAttribute('data-domains', 'synthpatch.io');
+      document.head.appendChild(s);
+    };
     (function () {
       try {
         var read = function (name) {
@@ -13,8 +24,7 @@
         document.documentElement.classList.add(dark ? 'dark' : 'light');
 
         var consent = read('synthpatch-consent') || localStorage.getItem('synthpatch-cookie-consent');
-        if (consent === 'declined') localStorage.setItem('umami.disabled', '1');
-        else if (consent === 'accepted') localStorage.removeItem('umami.disabled');
+        if (consent === 'accepted') window.loadUmami();
       } catch (e) {}
     })();
   </script>
@@ -27,6 +37,3 @@
   <script src="/assets/tailwind-config.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/site.js"></script>
-
-  <!-- Umami Analytics -->
-  <script defer src="https://stats.humancrafted.co/hc.js" data-website-id="672bf9f9-919b-46b4-8ada-da5d8372fef1" data-domains="synthpatch.io"></script>
