@@ -31,9 +31,20 @@
 
   <!-- PARTIAL:head -->
   <!-- Before first paint: apply the saved theme so dark mode doesn't flash, and
-       honor a cookie-banner answer given on the app (shared through a cookie)
-       before Umami loads. assets/site.js does the rest. -->
+       load Umami only if the visitor chose Accept in the cookie banner, here or
+       on the app (shared through a cookie). assets/site.js does the rest. -->
   <script>
+    // Analytics is opt-in: nothing is requested from Umami until this runs
+    window.loadUmami = function () {
+      if (document.getElementById('umami-script')) return;
+      try { localStorage.removeItem('umami.disabled'); } catch (e) {}
+      var s = document.createElement('script');
+      s.id = 'umami-script';
+      s.src = 'https://stats.humancrafted.co/hc.js';
+      s.setAttribute('data-website-id', '672bf9f9-919b-46b4-8ada-da5d8372fef1');
+      s.setAttribute('data-domains', 'synthpatch.io');
+      document.head.appendChild(s);
+    };
     (function () {
       try {
         var read = function (name) {
@@ -45,8 +56,7 @@
         document.documentElement.classList.add(dark ? 'dark' : 'light');
 
         var consent = read('synthpatch-consent') || localStorage.getItem('synthpatch-cookie-consent');
-        if (consent === 'declined') localStorage.setItem('umami.disabled', '1');
-        else if (consent === 'accepted') localStorage.removeItem('umami.disabled');
+        if (consent === 'accepted') window.loadUmami();
       } catch (e) {}
     })();
   </script>
@@ -59,9 +69,6 @@
   <script src="/assets/tailwind-config.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/site.js"></script>
-
-  <!-- Umami Analytics -->
-  <script defer src="https://stats.humancrafted.co/hc.js" data-website-id="672bf9f9-919b-46b4-8ada-da5d8372fef1" data-domains="synthpatch.io"></script>
   <!-- /PARTIAL:head -->
 
   <!-- JSON-LD Structured Data -->
@@ -105,21 +112,19 @@
         <div class="text-center md:text-left">
           <p class="text-sm md:text-base text-gray-300">
             We use privacy-focused analytics to understand how people use Synth Patch. No personal data is collected by our analytics tool.
-            <a href="/privacy-policy" class="text-white underline hover:text-gray-300 transition-colors" data-umami-event="cookie-banner-privacy-link">Learn more</a>
+            <a href="/privacy-policy" class="text-white underline hover:text-gray-300 transition-colors">Learn more</a>
           </p>
         </div>
         <div class="flex gap-3 flex-shrink-0">
           <button
             id="cookie-accept"
             class="bg-white text-black hover:bg-gray-100 px-6 py-2 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap"
-            data-umami-event="cookie-banner-accept"
           >
             Accept
           </button>
           <button
             id="cookie-decline"
             class="bg-transparent text-white hover:text-gray-300 border-2 border-white hover:border-gray-300 px-6 py-2 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap"
-            data-umami-event="cookie-banner-decline"
           >
             Decline
           </button>

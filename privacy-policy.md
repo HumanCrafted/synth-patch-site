@@ -35,7 +35,7 @@ When you use Synth Patch, we store:
 
 ### Usage Information
 
-We automatically collect through Umami, an analytics tool we host ourselves, unless you choose Decline in the cookie banner:
+We automatically collect through Umami, an analytics tool we host ourselves, only after you choose Accept in the cookie banner:
 - Pages visited and features used
 - Browser type and device information, including screen size and language
 - General location (country, region and city, estimated from your IP address)
@@ -43,7 +43,7 @@ We automatically collect through Umami, an analytics tool we host ourselves, unl
 - Referral sources
 - If you are signed in, your account role and plan (not your name, email or account ID)
 
-Note: Umami does not use cookies or follow you across other websites. It uses your IP address to estimate your location and to group page views into visits, but does not store it.
+Note: Umami does not use cookies or follow you across other websites. It uses your IP address to estimate your location and to group page views into visits, but does not store it. To change your choice, clear the cookies and site data for synthpatch.io in your browser, and the banner will ask again.
 
 ### Marketing Information
 
@@ -208,7 +208,7 @@ For users in the European Economic Area (EEA):
 We process your personal data based on:
 - **Contract Performance:** To provide the Synth Patch service
 - **Legitimate Interests:** To improve our service and ensure security
-- **Consent:** For marketing communications (opt-in required)
+- **Consent:** For analytics and marketing communications (opt-in required)
 
 You have the right to:
 - Access your personal data
