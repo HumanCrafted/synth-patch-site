@@ -2,7 +2,7 @@
 
 **Effective Date:** October 13, 2025
 
-**Last Updated:** December 15, 2026
+**Last Updated:** December 16, 2026
 
 ---
 
@@ -47,12 +47,12 @@ Note: Umami does not use cookies or follow you across other websites. It uses yo
 
 ### Email
 
-When you create an account or join our waitlist, we add you to our email list, unless you choose "Don't send me these emails" when you sign up. We use the list to send a welcome email and occasional updates about new synths and features. You can unsubscribe at any time using the link in any of these emails.
+When you create an account or join our waitlist, we add you to our email list, unless you choose "Don't send me these emails" when you sign up. We use the list to send a welcome email, a follow-up if you haven't saved anything yet, and occasional updates about new synths and features. You can unsubscribe at any time using the link in any of these emails.
 
 For this we use:
 - Your email address, name and username
 - Account details, such as your role, plan and account status
-- Basic activity, such as how many patches you have saved
+- Basic activity, such as how many patches and rigs you have saved
 - Email engagement, such as opens and clicks (measured by Loops)
 
 ---
@@ -76,7 +76,7 @@ We use your information to:
 
 ### Communicate With You
 - Send account-related notifications
-- Send a welcome email and occasional updates about new synths and features (you can unsubscribe at any time)
+- Send a welcome email, a follow-up if you haven't saved anything yet, and occasional updates about new synths and features (you can unsubscribe at any time)
 - Respond to support inquiries
 - Manage waitlist status and invitations
 
@@ -114,7 +114,7 @@ We use trusted third-party services to operate Synth Patch:
 
 ### Loops (Email Marketing)
 - **Purpose:** Email communications
-- **Data Shared:** Email address, name, username, account ID, role, plan, account status, patch count and bonus patch slots
+- **Data Shared:** Email address, name, username, account ID, role, plan, account status, patch count, rig count and bonus patch slots
 - **Privacy Policy:** [loops.so/privacy](https://loops.so/privacy)
 
 ---
