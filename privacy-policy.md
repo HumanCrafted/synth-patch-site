@@ -45,14 +45,15 @@ We automatically collect through Umami, an analytics tool we host ourselves, onl
 
 Note: Umami does not use cookies or follow you across other websites. It uses your IP address to estimate your location and to group page views into visits, but does not store it. To change your choice, clear the cookies and site data for synthpatch.io in your browser, and the banner will ask again.
 
-### Marketing Information
+### Email
 
-If you opt-in to communications:
-- Email address
-- Account status and activity
-- Email engagement metrics (managed by Loops)
+When you create an account or join our waitlist, we add you to our email list, unless you choose "Don't send me these emails" when you sign up. We use the list to send a welcome email and occasional updates about new synths and features. You can unsubscribe at any time using the link in any of these emails.
 
-Note: During our beta period, we use a waitlist system. Once we open to the public, email communications will be opt-in only.
+For this we use:
+- Your email address, name and username
+- Account details, such as your role, plan and account status
+- Basic activity, such as how many patches you have saved
+- Email engagement, such as opens and clicks (measured by Loops)
 
 ---
 
@@ -75,7 +76,7 @@ We use your information to:
 
 ### Communicate With You
 - Send account-related notifications
-- Share service updates and new features (if opted-in)
+- Send a welcome email and occasional updates about new synths and features (you can unsubscribe at any time)
 - Respond to support inquiries
 - Manage waitlist status and invitations
 
@@ -90,11 +91,16 @@ We use your information to:
 
 We use trusted third-party services to operate Synth Patch:
 
-### Clerk (Authentication & Payments)
-- **Purpose:** Secure user authentication, session management, and subscription payment processing
-- **Data Shared:** Email address, display name, authentication tokens, payment information (credit card details stored securely by Clerk, not by us)
-- **Note:** When you subscribe to a paid plan, Clerk processes your payment information securely. We never see or store your full credit card details.
+### Clerk (Authentication)
+- **Purpose:** Secure user authentication and session management
+- **Data Shared:** Email address, display name, authentication tokens
 - **Privacy Policy:** [clerk.com/privacy](https://clerk.com/privacy)
+
+### Stripe (Payments)
+- **Purpose:** Payment processing for Pro, a one-time purchase
+- **Data Shared:** Your email address and account ID, plus the payment details you enter at checkout
+- **Note:** Stripe processes your payment on its own checkout page. We never see or store your full credit card details.
+- **Privacy Policy:** [stripe.com/privacy](https://stripe.com/privacy)
 
 ### Vercel (Hosting & Storage)
 - **Purpose:** Application hosting and file storage (audio, interactive synth assets)
@@ -108,7 +114,7 @@ We use trusted third-party services to operate Synth Patch:
 
 ### Loops (Email Marketing)
 - **Purpose:** Email communications
-- **Data Shared:** Email address, user role, account status, and patch count
+- **Data Shared:** Email address, name, username, account ID, role, plan, account status, patch count and bonus patch slots
 - **Privacy Policy:** [loops.so/privacy](https://loops.so/privacy)
 
 ---
@@ -150,8 +156,9 @@ You can delete your account through Clerk's account settings. Upon deletion:
 To request complete data deletion including all patches and uploaded files, contact us at hello@synthpatch.io. We will manually remove your content within 30 days.
 
 ### Opt-Out of Marketing
-- Update your email preferences in account settings
-- Click "unsubscribe" in any marketing email
+- Choose "Don't send me these emails" when you sign up
+- Click "Unsubscribe" at the bottom of any update email
+- Or email hello@synthpatch.io and we'll remove you
 
 ### Export Your Data
 Use the "Copy JSON" feature in the Patch Data panel to export your patch configurations.
@@ -207,8 +214,8 @@ For users in the European Economic Area (EEA):
 
 We process your personal data based on:
 - **Contract Performance:** To provide the Synth Patch service
-- **Legitimate Interests:** To improve our service and ensure security
-- **Consent:** For analytics and marketing communications (opt-in required)
+- **Legitimate Interests:** To improve our service, ensure security, and send occasional product updates to people who signed up and didn't opt out. You can object or unsubscribe at any time.
+- **Consent:** For analytics (opt-in required)
 
 You have the right to:
 - Access your personal data
